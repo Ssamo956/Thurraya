@@ -229,7 +229,7 @@ html[lang=en] .ob h1{font-size:34px}
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 <script>
 'use strict';
-const KEY='thurayya-data',SCHEMA=4,TKEY='thurayya-timer';
+const KEY='thurayya-data',SCHEMA=5,TKEY='thurayya-timer';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -243,7 +243,7 @@ const weekStart=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()-d.getDay(
 let LANG='ar',GENDER='f';
 /* Arabic is written addressing a woman; for men these words/phrases switch to the masculine form */
 const GPH=[['العائلة والصديقات','العائلة والأصدقاء'],['مع صديقاتي','مع أصدقائي'],['لصديقة','لصديق'],['جاهزة للجولة','جاهز للجولة'],['وبتكونين جاهزة','وبتكون جاهز'],['جاهزة!','جاهز!'],['ووين ساكنة','ووين ساكن'],['لا تفوّتينها','لا تفوّتها'],['أنتِ…','أنت…'],['إنك مهتمة','إنك مهتم']];
-const GW={'أحسنتِ':'أحسنت','أضيفي':'أضف','أضيفيه':'أضفه','أضيفيها':'أضفها','أعيدي':'أعد','أنتِ':'أنت','أنجزتي':'أنجزت','أنجزتِ':'أنجزت','ابدئي':'ابدأ','اختاري':'اختر','ادخلي':'ادخل','اربطي':'اربط','استلميها':'استلمها','اسحبيها':'اسحبها','اشربي':'اشرب','اضغطي':'اضغط','اكتبي':'اكتب','اكتبيه':'اكتبه','انقلي':'انقل','انقليها':'انقلها','تبدين':'تبدأ','تبين':'تبي','تبينه':'تبيه','تتمنين':'تتمنى','تثقين':'تثق','تحبين':'تحب','تدخلين':'تدخل','تذاكرين':'تذاكر','تربطين':'تربط','ترتبين':'ترتب','تستاهلين':'تستاهل','تشتغلين':'تشتغل','تشوفينه':'تشوفه','تضيفين':'تضيف','تغيّرينه':'تغيّره','تقدرين':'تقدر','تقدمتي':'تقدمت','تلمعين':'تلمع','تمددي':'تمدد','تمسكين':'تمسك','ثريّاكِ':'ثريّاك','حرّكي':'حرّك','حطي':'حط','حققتِ':'حققت','خذي':'خذ','خرجتِ':'خرجت','خططي':'خطط','خلي':'خل','خليها':'خلها','رتبي':'رتب','رجعتي':'رجعت','ركّبي':'ركّب','ركّزي':'ركّز','سجّليه':'سجّله','سجّليها':'سجّلها','سكّرتي':'سكّرت','سكّري':'سكّر','سمّيه':'سمّه','سوي':'سو','سويتيه':'سويته','سويتيها':'سويتها','شغّلي':'شغّل','صحيتي':'صحيت','صوّتي':'صوّت','ضوّيها':'ضوّها','طلعتي':'طلعت','عدّليه':'عدّله','غامرتِ':'غامرت','فتحتي':'فتحت','فعّلي':'فعّل','فوّتي':'فوّت','قلتيه':'قلته','قولي':'قل','كافئي':'كافئ','كنتي':'كنت','واخفي':'واخف','وتشوفين':'وتشوف','وتغوصين':'وتغوص','وتقدرين':'وتقدر','وخلّي':'وخلّ','وشوفيها':'وشوفها','تكونين':'تكون','مثالية،':'مثالي،','مستمرة.':'مستمر.','تسوينها':'تسويها','تأجلينها':'تأجلها','تقررين':'تقرر','تعرفين':'تعرف','كرريه':'كرره','وتصيرين':'وتصير','وتوصلين':'وتوصل','قومي':'قم','ونامي':'ونم','غبتي':'غبت','صليتي':'صليت','تقضينها':'تقضيها','ذاكرتي':'ذاكرت','وتعبتي':'وتعبت','اقرئي':'اقرأ','تسوين':'تسوي','تتخطينها':'تتخطاها','ترجعين':'ترجع','تقدمين':'تقدم','تتحسنين':'تتحسن','تسوينه':'تسويه','توصلين':'توصل','طبّقيها':'طبّقها','تطبقينها':'تطبقها','خطّطتي':'خطّطت','سكّرتيها':'سكّرتها','صغّريها':'صغّرها','واربطيها':'واربطها','افتحيه':'افتحه','تحدّثينه':'تحدّثه','حدّثي':'حدّث','اصنعي':'اصنع','تضيفينه':'تضيفه','افتحيه':'افتحه','وتقررين':'وتقرر','طالبة':'طالب','حنونة':'حنون','متوازنة':'متوازن','صارمة':'صارم','متأكدة؟':'متأكد؟','معذورة':'معذور','بنت':'بنت','حلوة':'حلو','وتشوفينها':'وتشوفها','كوني':'كن','عيشي':'عش','نفسك':'نفسك'};
+const GW={'أحسنتِ':'أحسنت','أضيفي':'أضف','أضيفيه':'أضفه','أضيفيها':'أضفها','أعيدي':'أعد','أنتِ':'أنت','أنجزتي':'أنجزت','أنجزتِ':'أنجزت','ابدئي':'ابدأ','اختاري':'اختر','ادخلي':'ادخل','اربطي':'اربط','استلميها':'استلمها','اسحبيها':'اسحبها','اشربي':'اشرب','اضغطي':'اضغط','اكتبي':'اكتب','اكتبيه':'اكتبه','انقلي':'انقل','انقليها':'انقلها','تبدين':'تبدأ','تبين':'تبي','تبينه':'تبيه','تتمنين':'تتمنى','تثقين':'تثق','تحبين':'تحب','تدخلين':'تدخل','تذاكرين':'تذاكر','تربطين':'تربط','ترتبين':'ترتب','تستاهلين':'تستاهل','تشتغلين':'تشتغل','تشوفينه':'تشوفه','تضيفين':'تضيف','تغيّرينه':'تغيّره','تقدرين':'تقدر','تقدمتي':'تقدمت','تلمعين':'تلمع','تمددي':'تمدد','تمسكين':'تمسك','ثريّاكِ':'ثريّاك','حرّكي':'حرّك','حطي':'حط','حققتِ':'حققت','خذي':'خذ','خرجتِ':'خرجت','خططي':'خطط','خلي':'خل','خليها':'خلها','رتبي':'رتب','رجعتي':'رجعت','ركّبي':'ركّب','ركّزي':'ركّز','سجّليه':'سجّله','سجّليها':'سجّلها','سكّرتي':'سكّرت','سكّري':'سكّر','سمّيه':'سمّه','سوي':'سو','سويتيه':'سويته','سويتيها':'سويتها','شغّلي':'شغّل','صحيتي':'صحيت','صوّتي':'صوّت','ضوّيها':'ضوّها','طلعتي':'طلعت','عدّليه':'عدّله','غامرتِ':'غامرت','فتحتي':'فتحت','فعّلي':'فعّل','فوّتي':'فوّت','قلتيه':'قلته','قولي':'قل','كافئي':'كافئ','كنتي':'كنت','واخفي':'واخف','وتشوفين':'وتشوف','وتغوصين':'وتغوص','وتقدرين':'وتقدر','وخلّي':'وخلّ','وشوفيها':'وشوفها','تكونين':'تكون','مثالية،':'مثالي،','مستمرة.':'مستمر.','تسوينها':'تسويها','تأجلينها':'تأجلها','تقررين':'تقرر','تعرفين':'تعرف','كرريه':'كرره','وتصيرين':'وتصير','وتوصلين':'وتوصل','قومي':'قم','ونامي':'ونم','غبتي':'غبت','صليتي':'صليت','تقضينها':'تقضيها','ذاكرتي':'ذاكرت','وتعبتي':'وتعبت','اقرئي':'اقرأ','تسوين':'تسوي','تتخطينها':'تتخطاها','ترجعين':'ترجع','تقدمين':'تقدم','تتحسنين':'تتحسن','تسوينه':'تسويه','توصلين':'توصل','طبّقيها':'طبّقها','تطبقينها':'تطبقها','خطّطتي':'خطّطت','سكّرتيها':'سكّرتها','صغّريها':'صغّرها','واربطيها':'واربطها','افتحيه':'افتحه','تحدّثينه':'تحدّثه','حدّثي':'حدّث','اصنعي':'اصنع','تضيفينه':'تضيفه','افتحيه':'افتحه','وتقررين':'وتقرر','طالبة':'طالب','حنونة':'حنون','متوازنة':'متوازن','صارمة':'صارم','متأكدة؟':'متأكد؟','معذورة':'معذور','بنت':'بنت','حلوة':'حلو','وتشوفينها':'وتشوفها','كوني':'كن','عيشي':'عش','الثابتة':'الثابت','بطلة':'بطل','الصاعدة':'الصاعد','تحضرين':'تحضر','تتعثرين':'تتعثر','استمري':'استمر','قلتي':'قلت','تكملينه':'تكمله','تتطورين':'تتطور','استخدمتي':'استخدمت','صرتي':'صرت','طوّريها':'طوّرها','شوفي':'شوف'};
 const GRE=new RegExp('(?<![\\u0600-\\u06FF])('+Object.keys(GW).sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.?*+^$()[\]{}|\\]/g,'\\$&')).join('|')+')(?![\\u0600-\\u06FF])','g');
 function gfix(x){if(GENDER!=='m'||!x)return x;for(const[a,b]of GPH)x=x.split(a).join(b);return x.replace(GRE,m=>GW[m]||m)}
 const T=(ar,en)=>LANG==='ar'?gfix(ar):en;
@@ -368,8 +368,8 @@ const activeAreas=()=>D.areas.filter(a=>a.on);
 const mod=m=>!D.prefs||!D.prefs.modules||D.prefs.modules[m]!==false;
 
 /* ---------- data ---------- */
-function blank(){return{schema:SCHEMA,sample:false,profile:{name:'',year:defaultYear(),theme:''},areas:AREAS.map(a=>({id:a.id,on:!a.x,color:a.color,custom:null})),goals:[],tasks:[],habits:[],subjects:[],sessions:[],wins:[],reviews:[],countdowns:[],rewards:[],days:{},rewardSeen:{},adhkar:{},prayers:{},excused:false,excusedDays:{},snaps:{},opens:{},lastOpen:null,seen:{},
-  settings:{focus:25,brk:5,autoFocus:false,shortcut:'Thurayya Focus'},prefs:{lang:LANG,onboarded:false,season:'student',chrono:'night',style:'deep',tone:'balanced',modules:Object.fromEntries(MODULES.map(m=>[m.id,true])),wishes:[],city:'riyadh',gender:''},dismissed:{}}}
+function blank(){return{schema:SCHEMA,sample:false,profile:{name:'',year:defaultYear(),theme:''},areas:AREAS.map(a=>({id:a.id,on:!a.x,color:a.color,custom:null})),goals:[],tasks:[],habits:[],subjects:[],sessions:[],wins:[],reviews:[],countdowns:[],rewards:[],days:{},rewardSeen:{},adhkar:{},prayers:{},excused:false,excusedDays:{},snaps:{},opens:{},lastOpen:null,seen:{},openLog:[],profileHist:{},adaptLog:[],adaptSug:[],pendingArch:null,lastAdapt:null,
+  settings:{focus:25,brk:5,autoFocus:false,shortcut:'Thurayya Focus'},prefs:{lang:LANG,onboarded:false,season:'student',chrono:'night',style:'deep',tone:'balanced',modules:Object.fromEntries(MODULES.map(m=>[m.id,true])),wishes:[],city:'riyadh',gender:'',autoAdapt:true},dismissed:{}}}
 function defaultYear(){const d=new Date();return d.getMonth()===11?d.getFullYear()+1:d.getFullYear()}
 function goalFromTpl(area,tp){return{id:uid(),area,title:P(tp.t),type:tp.type,target:tp.target||10,current:0,unit:tp.u?P(tp.u):'',why:'',ifthen:tp.i?P(tp.i):'',due:null,done:false,doneAt:null,milestones:(tp.m||[]).map(x=>({id:uid(),t:LANG==='ar'?x.ar:x.en,done:false,doneAt:null}))}}
 function sample(){
@@ -394,6 +394,9 @@ function sample(){
   for(let i=0;i<=18;i++){const dd=addDays(t,-i);if(i%5===3||i===0)continue;const n=1+(i%3===0);for(let k=0;k<n;k++)d.sessions.push({id:uid(),subject:d.subjects[(i+k)%4].id,task:'',date:dd,start:'20:00',mins:[25,50,25,90][(i+k)%4],interruptions:(i+k)%4===1?1:0})}
   d.wins=[[['خلصت أول كتاب هالسنة','Finished my first book this year'],-30,'manual'],[['قدّمت عرض المشروع قدام الدفعة','Presented my project to the whole class'],-4,'manual'],[['10 ساعات مذاكرة 🎓','10 hours of study 🎓'],-9,'study']].map(([x,o,k])=>({id:uid(),t:P(x),date:addDays(t,o),kind:k}));
   d.reviews=[{week:weekStart(addDays(t,-7)),rating:4,good:T('التزمت بالمذاكرة اليومية','Stuck to daily study'),hard:T('النوم متأخر','Sleeping late'),change:T('أنام قبل 12','Sleep before 12'),date:addDays(t,-6)}];
+  const hrs=[9,10,11,16,20,21,22,23,21,10];d.tasks.forEach((x,i)=>{if(x.done)x.doneTime=z(hrs[i%hrs.length])+':15'});
+  d.sessions.forEach((x,i)=>x.start=['21:30','20:00','10:15','22:00','16:30'][i%5]);
+  for(let i=0;i<24;i++){const dd=addDays(t,-i);if(i%5!==3){d.opens[dd]=2;d.openLog.push({d:dd,h:[21,10,22][i%3]})}}
   d.days[addDays(t,-1)]={top:[],planned:true,closed:true,note:''};d.days[addDays(t,-2)]={top:[],planned:true,closed:true,note:''};
   d.rewards.forEach(r=>d.rewardSeen[r.id]=1);
   return d}
@@ -402,7 +405,7 @@ function migrate(d){
   if(!d||typeof d!=='object')return blank();
   const v=d.schema||1;
   for(const k of['goals','tasks','habits','subjects','sessions','wins','reviews','countdowns','rewards'])if(!Array.isArray(d[k]))d[k]=[];
-  d.days=d.days||{};d.rewardSeen=d.rewardSeen||{};d.adhkar=d.adhkar||{};d.prayers=d.prayers||{};d.excusedDays=d.excusedDays||{};d.snaps=d.snaps||{};d.opens=d.opens||{};d.seen=d.seen||{};
+  d.days=d.days||{};d.rewardSeen=d.rewardSeen||{};d.adhkar=d.adhkar||{};d.prayers=d.prayers||{};d.excusedDays=d.excusedDays||{};d.snaps=d.snaps||{};d.opens=d.opens||{};d.seen=d.seen||{};d.openLog=d.openLog||[];d.profileHist=d.profileHist||{};d.adaptLog=d.adaptLog||[];d.adaptSug=d.adaptSug||[];
   if(v<2){ // v1 → v2: areas become id-based + language/prefs added; nothing is removed
     d.areas=CORE.map(a=>{const o=(d.areas||[]).find(x=>x.id===a.id);return{id:a.id,on:true,color:(o&&o.color)||a.color,custom:null}});
     d.prefs={lang:'ar',onboarded:!d.sample,season:'student',chrono:'night',style:'deep',tone:'balanced',modules:Object.fromEntries(MODULES.map(m=>[m.id,true])),wishes:[]};
@@ -416,6 +419,8 @@ function migrate(d){
     d.schema=3}
   if(d.schema<4){ // v3 → v4: prayer log, reports, gender (existing users keep the feminine voice)
     if(d.prefs&&!d.prefs.gender)d.prefs.gender=d.prefs.onboarded?'f':'';if(d.prefs)d.prefs.modules=Object.assign({salah:true},d.prefs.modules);d.schema=4}
+  if(d.schema<5){ // v4 → v5: learning engine
+    if(d.prefs){d.prefs.autoAdapt=d.prefs.autoAdapt!==false;d.prefs.archetype0=d.prefs.archetype0||d.prefs.archetype}d.schema=5}
   const b=blank();
   if(!Array.isArray(d.areas)||!d.areas.length)d.areas=b.areas;
   d.profile=Object.assign(b.profile,d.profile);d.settings=Object.assign(b.settings,d.settings);
@@ -425,7 +430,7 @@ function load(){let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
   try{D=raw?migrate(JSON.parse(raw)):null}catch(e){D=null}
   if(!D){LANG=(navigator.language||'ar').startsWith('ar')?'ar':'en';D=blank();D.prefs.lang=LANG}
   LANG=D.prefs.lang||'ar';GENDER=D.prefs.gender==='m'?'m':'f';applyLang();
-  const t=today();S.gap=D.lastOpen&&D.lastOpen<t?daysBetween(D.lastOpen,t):0;if(D.prefs.onboarded){D.lastOpen=t;D.opens[t]=(D.opens[t]||0)+1}
+  const t=today();S.gap=D.lastOpen&&D.lastOpen<t?daysBetween(D.lastOpen,t):0;if(D.prefs.onboarded){D.lastOpen=t;D.opens[t]=(D.opens[t]||0)+1;D.openLog.push({d:t,h:new Date().getHours()});D.openLog=D.openLog.slice(-300)}
   const ws=weekStart(t),snap=()=>Object.fromEntries(D.goals.map(g=>[g.id,goalPct(g)]));if(!D.snaps[ws])D.snaps[ws]=snap();
   if(D.excused)D.excusedDays[t]=1;save()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast(T('تعذّر الحفظ على هذا الجهاز','Could not save on this device'))}checkRewards()}
@@ -463,9 +468,10 @@ function suggestions(){
   const t=today(),out=[],pr=D.prefs,h=new Date().getHours(),dow=new Date().getDay(),dis=k=>D.dismissed[k]===t;
   const add=(k,ic,txt,btn,act,arg)=>{if(!dis(k))out.push({k,ic,txt,btn,act,arg})};
   if(mod('goals'))activeAreas().forEach(a=>{if(!D.goals.some(g=>g.area===a.id)){const tp=GOAL_TPL[a.id]&&GOAL_TPL[a.id][0];if(tp)add('g-'+a.id,AREAS.find(x=>x.id===a.id).ic,T(`نجمة "${areaName(a)}" مطفية — وش رايك بـ «${P(tp.t)}»؟`,`Your "${areaName(a)}" star is dark. How about “${P(tp.t)}”?`),T('أضيفيه','Add it'),'sugGoal',a.id)}});
-  if(mod('study')&&!D.sessions.some(s=>s.date===t)){const golden=(pr.chrono==='dawn'&&h>=6&&h<12)||(pr.chrono==='night'&&h>=19)||(pr.chrono==='flex'&&h>=10&&h<23);
+  if(mod('study')&&!D.sessions.some(s=>s.date===t)){const LL=D.learned,golden=LL&&LL.confidence>=45?bOf(h)===LL.peak:(pr.chrono==='dawn'&&h>=6&&h<12)||(pr.chrono==='night'&&h>=19)||(pr.chrono==='flex'&&h>=10&&h<23);
     if(golden)add('study-now','⏳',T(`هذا وقتك الذهبي ${pr.chrono==='night'?'🌙':'☀️'} — جلسة ${pr.style==='deep'?50:25} دقيقة الحين؟`,`This is your golden hour ${pr.chrono==='night'?'🌙':'☀️'} — a ${pr.style==='deep'?50:25}-minute session now?`),T('ابدئي','Start'),'sugStudy')}
   if(mod('habits')){const hb=D.habits.find(h=>habitState(h)==='rescue');if(hb)add('rescue-'+hb.id,'🛟',T(`فوّتي «${hb.t}» أمس. قاعدة الأبطال: لا تفوّتينها مرتين.${hb.mini?' سوي النسخة الصغيرة: '+hb.mini:' حتى دقيقتين تكفي.'}`,`You missed “${hb.t}” yesterday. Champion rule: never miss twice.${hb.mini?' Do the tiny version: '+hb.mini:' Even 2 minutes counts.'}`),T('سويتها ✓','Done ✓'),'toggleHabit',hb.id)}
+  (D.adaptSug||[]).forEach(x=>{const hb=D.habits.find(h=>h.id===x.h);if(hb)add(x.k,'👑',T(`«${hb.t}» صارت سهلة عليك — وقت المستوى الجاي؟ (أطول، أكثر، أو عادة جديدة مربوطة فيها)`,`“${hb.t}” got easy for you — time for the next level? (longer, more, or a new habit stacked on it)`),T('طوّريها','Level it up'),'habitEdit',hb.id)});
   const over=D.tasks.filter(x=>!x.done&&x.due&&x.due<t);
   if(mod('tasks')&&over.length>=3)add('overdue','🧹',T(`عندك ${over.length} مهام متأخرة. ننقلها لليوم ونبدأ صفحة نظيفة؟`,`You have ${over.length} overdue tasks. Move them to today and start clean?`),T('انقليها','Move them'),'sugOverdue');
   if(mod('goals')){const g=D.goals.find(g=>!g.done&&!g.ifthen);if(g)add('ift-'+g.id,'↺',T(`خطة "إذا… فـ" تضاعف فرص النجاح. أضيفي وحدة لهدف «${g.title}»`,`An “If… then…” plan can double your odds. Add one to “${g.title}”`),T('أضيفي','Add'),'sugIfThen',g.id)}
@@ -564,6 +570,7 @@ function coach(){const t=today(),nm=D.profile.name||'',n=nm?' '+nm:'',h=new Date
   if(hb&&hb[1]>=7&&hb[1]%7<=1)return M('🔥',`${hb[1]} يوم متتالية في «${hb[0].t}» 🔥 هذا مو حظ${n?' يا'+n:''} — هذا أنتِ لما تقررين.`,`${hb[1]} days in a row of “${hb[0].t}” 🔥 That’s not luck${n} — that’s you when you decide.`);
   if(mod('wins')&&lv.need<=60)return M('✨',`باقي ${lv.need} XP وتصيرين «${P(TITLES[Math.min(lv.L,7)])}» ✨ مهمة أو مهمتين وتوصلين.`,`${lv.need} XP until you become “${P(TITLES[Math.min(lv.L,7)])}” ✨ One or two tasks and you’re there.`);
   if(h<12&&!(D.days[t]||{}).planned&&mod('plan'))return M('☀️',`صباحك نور${n?' يا'+n:''} ☀️ قبل أي شي: وش أهم 3 أشياء اليوم؟ لو سويتيها، يومك ناجح.`,`Good morning${n} ☀️ Before anything: what are today’s 3 most important things? Do them and the day is a win.`);
+  const LL=D.learned;if(LL&&LL.confidence>=45&&h<13&&doy()%2===0){const b=BUCKETS.find(x=>x[0]===LL.peak);return M('🧬',`بياناتك تقول إن أقوى وقت لك ${b[3]} ${b[5]} — حطي فيه أصعب مهمة اليوم، والسهل خليه لبعدين.`,`Your data says your peak is ${b[4]} ${b[5]} — put today’s hardest task there and leave the easy stuff for later.`)}
   const q=QUOTES[doy()%QUOTES.length];return{ic:'✦',ar:q[0],en:q[1],src:q[2],quote:1}}
 function coachCard(){const c=coach();return`<div class="coach" id="coachBox"><div class="cic">${c.ic}</div><div class="grow"><div class="xs" style="color:#E6C98F;font-weight:700;letter-spacing:.3px">✦ ${T('ثريّا تقول','Thurayya says')}</div><div class="${c.quote&&RTL()?'amiri':''}" style="font-size:${c.quote&&RTL()?'19px':'14.5px'};margin-top:3px;line-height:1.7">${esc(T(c.ar,c.en)).replace(/ ۝ /g,'<br>')}</div>${c.src?`<div class="xs" style="color:#B4A9CF;margin-top:3px">— ${esc(c.src)}</div>`:''}</div></div>`}
 
@@ -670,6 +677,7 @@ const TOUR=[
  {v:'study',sel:'#lockBtn',ic:'🔒',t:['قفل التطبيقات','Lock your apps'],d:['إعداد مرة وحدة بوضع التركيز في الآيفون، وبعدها كل جلسة تقفل السوشال ميديا تلقائياً.','Set up once with iPhone Focus, then every session locks social media automatically.']},
  {v:'goals',sel:'#goalsTop',ic:'🎯',t:['أهداف السنة','Year goals'],d:['كل هدف له شريط تقدم وخطوات أو رقم، وخطة "إذا… فـ". ما عندك أفكار؟ زر الأفكار تحت فيه أهداف جاهزة لكل نجمة.','Every goal has a progress bar, steps or a number, and an “If… then…” plan. Out of ideas? The ideas button has ready goals for each star.']},
  {v:'wins',sel:'#winsHero',ic:'👑',t:['مستواك','Your level'],d:['كل شي تسوينه يعطيك XP: مهام، عادات، مذاكرة، أذكار. من «شرارة» إلى «ما فوق الثريّا».','Everything you do earns XP: tasks, habits, study, adhkar. From “Spark” to “Beyond Thurayya”.']},
+ {v:'wins',sel:'#profileBox',ic:'🧬',t:['شخصيتك تتطور','Your profile evolves'],d:['ثريّا تدرس تصرفاتك كل يوم: أقوى أوقاتك، عمق تركيزك، ثباتك، وكيف ترجعين بعد التعثر — وتعدّل نفسها معك: مدة الجلسات، وقت الاقتراحات، حجم العادات، وحتى شخصيتك.','Thurayya studies what you do every day: your peak hours, focus depth, consistency and how you bounce back — and adjusts itself: session length, suggestion timing, habit size, even your type.']},
  {v:'wins',sel:'#reportsBox',ic:'📊',t:['ثريّا تدرسك','Thurayya studies you'],d:['كل أسبوع وكل شهر: تقرير كامل بأدائك — صلواتك، عاداتك، مذاكرتك، أقوى أوقاتك — وخطة مقترحة تطبقينها بضغطة.','Every week and month: a full report — prayers, habits, study, your best times — plus a suggested plan you can apply in one tap.']},
  {v:'wins',sel:'#rewardsBox',ic:'🎁',t:['كافئي نفسك','Reward yourself'],d:['حطي مكافأة تحمّسك، وتنفتح لما توصلين لمستوى أو عدد ساعات أو سلسلة.','Set a reward that excites you — it unlocks at a level, study hours or a streak.']},
  {v:'today',sel:'.avatar',ic:'⚙️',t:['الإعدادات','Settings'],d:['من هنا: اللغة، الأقسام اللي تبينها، نجومك، مدينتك، تذكيرات شاشة القفل، النسخة الاحتياطية، وهذي الجولة مرة ثانية.','From here: language, the sections you want, your stars, your city, lock-screen reminders, backups, and this tour again.']},
@@ -710,6 +718,73 @@ function remMake(){const c=CITIES.find(x=>x[0]===(D.prefs.city||'riyadh'))||CITI
   if(navigator.canShare&&navigator.canShare({files:[file]})&&standalone()){navigator.share({files:[file],title:T('تذكيرات ثريّا','Thurayya reminders')}).catch(()=>{})}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='thurayya-reminders.ics';document.body.appendChild(a);a.click();a.remove()}
   D.seen.reminders=today();save();toast(T('جهز الملف ✓ اختاري «إضافة الكل»','File ready ✓ choose “Add All”'))}
+
+/* ---------- learning engine: studies behaviour continuously & adapts the app ---------- */
+const BUCKETS=[['dawn',4,9,'الفجر والصبح الباكر','early morning','🌅'],['morning',9,12,'الضحى','late morning','☀️'],['afternoon',12,17,'الظهر والعصر','afternoon','🌤️'],['evening',17,21,'المغرب','evening','🌇'],['night',21,28,'الليل','night','🌙']];
+const bOf=h=>{h=h<4?h+24:h;return(BUCKETS.find(b=>h>=b[1]&&h<b[2])||BUCKETS[4])[0]};
+function learn(){const t=today(),from=addDays(t,-27),inR=d=>d&&d>=from&&d<=t,hist={};BUCKETS.forEach(b=>hist[b[0]]=0);let samples=0;
+  D.tasks.forEach(x=>{if(x.done&&inR(x.doneAt)&&x.doneTime){hist[bOf(+x.doneTime.split(':')[0])]+=1;samples++}});
+  const ses=D.sessions.filter(s=>inR(s.date));ses.forEach(s=>{hist[bOf(+s.start.split(':')[0])]+=Math.max(1,s.mins/25);samples++});
+  (D.openLog||[]).forEach(o=>{if(inR(o.d)){hist[bOf(o.h)]+=.3;samples+=.3}});
+  const tot=Object.values(hist).reduce((a,b)=>a+b,0)||1,peak=Object.entries(hist).sort((a,b)=>b[1]-a[1])[0],peakShare=peak[1]/tot;
+  const chrono=peakShare<.3?'flex':['dawn','morning'].includes(peak[0])?'dawn':['evening','night'].includes(peak[0])?'night':'flex';
+  const mins=ses.map(s=>s.mins).sort((a,b)=>a-b),med=mins.length?mins[Math.floor(mins.length/2)]:null,intr=ses.length?ses.filter(s=>s.interruptions).length/ses.length:null;
+  const style=med==null?null:med>=45?'deep':'sprint';
+  const days=rangeDays(from,t),sc=days.map(dayScore),active=sc.filter(x=>x>0).length,firstDay=Object.keys(D.opens||{}).sort()[0]||t,dataDays=Math.min(28,daysBetween(firstDay,t)+1);
+  const cons=Math.min(1,active/Math.max(1,Math.min(28,dataDays,days.length)));
+  let miss=0,back=0;D.habits.forEach(h=>{for(let i=1;i<days.length-1;i++){const d=days[i];if(!h.days[d]&&h.days[days[i-1]]){miss++;if(h.days[days[i+1]])back++}}});const comeback=miss?back/miss:null;
+  const half=Math.floor(days.length/2),a1=sc.slice(0,half).filter(x=>x>0).length/half,a2=sc.slice(half).filter(x=>x>0).length/(days.length-half);
+  const planned=days.filter(d=>(D.days[d]||{}).planned).length,plannedR=planned/Math.max(1,dataDays);
+  const doneDays=days.map(d=>D.tasks.filter(x=>x.done&&x.doneAt===d).length).filter(x=>x>0),capacity=doneDays.length?Math.round(doneDays.reduce((a,b)=>a+b,0)/doneDays.length):null;
+  const area={};activeAreas().forEach(a=>{area[a.id]=D.tasks.filter(x=>x.done&&x.area===a.id&&inR(x.doneAt)).length+D.habits.filter(h=>h.area===a.id).reduce((s,h)=>s+days.filter(d=>h.days[d]).length,0)*.5+areaPct(a.id)*10});
+  const ranked=Object.entries(area).sort((a,b)=>b[1]-a[1]);
+  const commit=cons>=.7?'steady':comeback!=null&&comeback>=.6?'comeback':a1-a2>.25?'starter':a2-a1>.2?'rising':'wave';
+  const confidence=Math.round(Math.min(1,(samples/25)*.6+(dataDays/21)*.4)*100);
+  const arch=(chrono==='flex'?'flex':chrono)+'-'+(style||D.prefs.style||'deep');
+  return{chrono,style,peak:peak[0],peakShare,hist,med,intr,cons,comeback,commit,plannedR,capacity,strong:ranked[0]&&ranked[0][0],weak:ranked.length>1&&ranked[ranked.length-1][0],arch,confidence,dataDays,samples}}
+const COMMIT={steady:['🪨','الثابتة','Steady','تحضرين كل يوم تقريباً — هذي أندر صفة.','You show up almost every day — the rarest trait.'],
+ comeback:['🔁','بطلة العودة','Comeback','تتعثرين أحياناً، بس ترجعين بسرعة — وهذا سر الاستمرار.','You stumble sometimes, but you bounce back fast — that’s the secret.'],
+ starter:['🚀','البداية القوية','Strong starter','تبدين بحماس كبير ويخف مع الوقت — نحتاج نوزّع طاقتك.','You start with huge energy that fades — let’s pace it.'],
+ rising:['📈','الصاعدة','Rising','كل أسبوع أحسن من اللي قبله — استمري.','Each week beats the last — keep going.'],
+ wave:['🌊','الموجة','Wave','أيام قوية وأيام هادية — نبني لك روتين أبسط يثبت الموجة.','Strong days and quiet days — a simpler routine will steady the wave.']};
+function adaptDaily(){const t=today();if(D.lastAdapt===t||!D.prefs.onboarded)return;D.lastAdapt=t;const L=learn();D.learned=L;
+  const ws=weekStart(t);if(!D.profileHist[ws])D.profileHist[ws]={arch:L.arch,commit:L.commit,cons:L.cons,peak:L.peak,conf:L.confidence};
+  Object.keys(D.profileHist).sort().slice(0,-12).forEach(k=>delete D.profileHist[k]);
+  if(D.prefs.autoAdapt===false||L.confidence<45)return;
+  const log=(ar,en)=>{D.adaptLog.unshift({d:t,ar,en});D.adaptLog=D.adaptLog.slice(0,30)};
+  if(L.arch!==D.prefs.archetype&&ARCH[L.arch]){if(D.pendingArch&&D.pendingArch.k===L.arch&&daysBetween(D.pendingArch.since,t)>=7){const o=ARCH[D.prefs.archetype],n=ARCH[L.arch];
+      D.prefs.archetype=L.arch;D.prefs.chrono=L.chrono;if(L.style)D.prefs.style=L.style;D.pendingArch=null;D.seen.archNew=L.arch;
+      log(`شخصيتك تطورت: من ${o?o.e+' '+o.n[0]:'—'} إلى ${n.e} ${n.n[0]} — لأن بياناتك من أسبوعين تقول كذا.`,`Your type evolved: from ${o?o.e+' '+o.n[1]:'—'} to ${n.e} ${n.n[1]} — two weeks of data say so.`)}
+    else if(!D.pendingArch||D.pendingArch.k!==L.arch)D.pendingArch={k:L.arch,since:t}}else D.pendingArch=null;
+  if(L.med&&D.sessions.filter(s=>s.date>=addDays(t,-27)).length>=5){const p=[25,50,90].reduce((a,b)=>Math.abs(b-L.med)<Math.abs(a-L.med)?b:a),br={25:5,50:10,90:15}[p];
+    if(p!==D.settings.focus){D.settings.focus=p;D.settings.brk=br;log(`عدّلنا مدة جلستك الافتراضية إلى ${p} دقيقة — لأن هذا الطول اللي فعلاً تكملينه.`,`Default session is now ${p} minutes — that’s the length you actually finish.`)}}
+  D.habits.forEach(h=>{const d21=rangeDays(addDays(t,-21),addDays(t,-1)),c=d21.filter(d=>h.days[d]).length/21;
+    if(c<.35&&!h.mini&&Object.keys(h.days).length>3){h.mini=T('دقيقتين بس','Just 2 minutes');log(`«${h.t}» كانت صعبة الفترة هذي (${Math.round(c*100)}%) — أضفنا لها نسخة صغيرة "دقيقتين بس" عشان ما تنقطع.`,`“${h.t}” was hard lately (${Math.round(c*100)}%) — we added a 2-minute version so it doesn’t break.`)}
+    if(c>=.9&&!(h.lvl>=1)){h.lvl=1;D.adaptSug=D.adaptSug||[];D.adaptSug.push({k:'lvl-'+h.id,h:h.id});log(`«${h.t}» صارت جزء منك (${Math.round(c*100)}%) 👑 — جاهزة للمستوى الجاي؟`,`“${h.t}” is part of you now (${Math.round(c*100)}%) 👑 — ready to level it up?`)}});
+  save()}
+function profileSheet(){const L=learn(),start=ARCH[D.prefs.archetype0||D.prefs.archetype],cur=ARCH[L.confidence>=45?L.arch:D.prefs.archetype]||start,cm=COMMIT[L.commit],aN=id=>areaOf(id).name;
+  const bar=(lbl,v,txt)=>`<div style="margin:11px 0"><div class="row sp sm"><b>${lbl}</b><span class="mute xs">${txt||''}</span></div><div class="bar" style="height:7px;margin-top:5px"><i style="width:${Math.round((v||0)*100)}%"></i></div></div>`;
+  const mx=Math.max(...Object.values(L.hist),1);
+  const weeks=[...Array(8)].map((_,i)=>{const s=addDays(weekStart(today()),-7*(7-i));return analyze(s,addDays(s,6)).score}),wmx=Math.max(...weeks,1);
+  openSheet(`<div class="card night" style="text-align:center;margin-top:0"><div class="mute xs">🧬 ${T('شخصيتك — تتحدث كل يوم من تصرفاتك','Your profile — updated daily from what you do')}</div>
+   <div style="font-size:50px;margin-top:6px">${cur.e}</div><div class="arch" style="font-family:TSerif,Corm;font-size:30px;color:#F7D98C">${P(cur.n)}</div><p class="sm" style="color:#CFC5E6;margin:6px 0">${P(cur.d)}</p>
+   ${start&&cur!==start?`<div class="xs" style="color:#E6C98F">${T(`بالبداية قلتي إنك ${start.e} ${start.n[0]}… بياناتك تقول غير 😉`,`At the start you said ${start.e} ${start.n[1]}… your data says otherwise 😉`)}</div>`:''}
+   <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><span class="xs mute">${T('ثريّا تعرفك بنسبة','Thurayya knows you')}</span><b class="num" style="color:#F7D98C">${L.confidence}%</b></div><div class="bar" style="margin-top:6px"><i style="width:${L.confidence}%"></i></div>
+   ${L.confidence<45?`<div class="xs mute" style="margin-top:6px">${T('كل ما استخدمتي ثريّا أكثر، صار التحليل أدق.','The more you use Thurayya, the sharper this gets.')}</div>`:''}</div>
+  <div class="card"><h3>⏰ ${T('إيقاعك الحقيقي','Your real rhythm')}</h3><div class="row" style="align-items:flex-end;gap:8px;height:90px;margin-top:10px">${BUCKETS.map(b=>`<div style="flex:1;text-align:center"><div style="height:${Math.max(4,L.hist[b[0]]/mx*64)}px;border-radius:8px;background:${b[0]===L.peak?'linear-gradient(180deg,#F7D98C,#C9A25E)':'#E3DAF0'}"></div><div class="xs" style="margin-top:4px">${b[5]}</div></div>`).join('')}</div>
+   <p class="sm" style="margin:8px 0 0">${T(`أقوى وقت لك: <b>${BUCKETS.find(b=>b[0]===L.peak)[3]}</b> — حطي فيه أصعب مهمة.`,`Your peak: <b>${BUCKETS.find(b=>b[0]===L.peak)[4]}</b> — put your hardest task there.`)}</p></div>
+  <div class="card"><h3>🧠 ${T('سماتك','Your traits')}</h3>
+   ${bar(T('الثبات','Consistency'),L.cons,Math.round(L.cons*100)+'%')}
+   ${L.med?bar(T('عمق التركيز','Focus depth'),Math.min(1,L.med/90),T(`جلستك المعتادة ${L.med} د`,`typical session ${L.med}m`)):''}
+   ${L.intr!=null?bar(T('مقاومة المشتتات','Distraction resistance'),1-L.intr,Math.round((1-L.intr)*100)+'%'):''}
+   ${L.comeback!=null?bar(T('العودة بعد التعثر','Bouncing back'),L.comeback,Math.round(L.comeback*100)+'%'):''}
+   ${bar(T('التخطيط','Planning'),L.plannedR,Math.round(L.plannedR*100)+'%')}
+   ${L.capacity?`<div class="ms"><span style="font-size:18px">⚡</span><span class="grow sm">${T(`طاقتك اليومية: حوالي <b>${L.capacity}</b> مهام — ثريّا تخطط لك على قدها، مو أكثر.`,`Your daily capacity: about <b>${L.capacity}</b> tasks — Thurayya plans to that, not more.`)}</span></div>`:''}</div>
+  <div class="card row"><div style="font-size:30px">${cm[0]}</div><div class="grow"><div class="xs mute">${T('نوع التزامك','Commitment type')}</div><b>${T(cm[1],cm[2])}</b><div class="sm mute">${T(cm[3],cm[4])}</div></div></div>
+  ${L.strong?`<div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><span>💪 ${T('أقوى نجمة','Strongest star')}</span><b style="font-size:16px;font-family:inherit">${esc(aN(L.strong))}</b></div><div class="stat"><span>🌱 ${T('تحتاج اهتمام','Needs care')}</span><b style="font-size:16px;font-family:inherit">${L.weak?esc(aN(L.weak)):'—'}</b></div></div>`:''}
+  <div class="card"><h3>📈 ${T('كيف تتطورين (8 أسابيع)','How you’re growing (8 weeks)')}</h3><svg viewBox="0 0 300 80" width="100%" style="direction:ltr;margin-top:8px"><polyline fill="none" stroke="#C9A25E" stroke-width="2.5" stroke-linejoin="round" points="${weeks.map((v,i)=>`${(RTL()?280-i*37:20+i*37)},${70-v/wmx*58}`).join(' ')}"/>${weeks.map((v,i)=>`<circle cx="${RTL()?280-i*37:20+i*37}" cy="${70-v/wmx*58}" r="3.5" fill="${i===7?'#C9A25E':'#E3DAF0'}"/>`).join('')}</svg></div>
+  <div class="card"><div class="row sp"><h3>🤝 ${T('ثريّا تكيّفت معك','How Thurayya adapted to you')}</h3><button class="tog ${D.prefs.autoAdapt!==false?'on':''}" data-act="toggleAdapt"></button></div>
+   ${(D.adaptLog||[]).slice(0,8).map(x=>`<div class="ms"><span class="xs mute num" style="min-width:52px">${fmtDate(x.d)}</span><span class="grow sm">${esc(T(x.ar,x.en))}</span></div>`).join('')||`<p class="sm mute">${T('لسه نتعرف عليك 🤍 بعد أيام من الاستخدام تبدأ ثريّا تعدّل نفسها: مدة الجلسات، وقت الاقتراحات، حجم العادات، وشخصيتك.','Still getting to know you 🤍 After a few days Thurayya starts adjusting itself: session length, suggestion timing, habit size and your type.')}</p>`}</div>`)}
 
 /* ---------- UI state ---------- */
 const S={view:'today',taskTab:'today',qaDate:'today',qaArea:'',goalArea:'all',subject:null,preset:null,delArm:null};
@@ -790,7 +865,7 @@ function vToday(){
   const reviewed=D.reviews.some(r=>r.week===weekStart(t)),dow=new Date().getDay(),sug=suggestions().slice(0,2),ar=ARCH[D.prefs.archetype];
   return head(`${greet}${D.profile.name?T('، ',', ')+esc(D.profile.name):''}`,`${new Date().toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})} · ${hijri()}`)+
   (D.sample?`<div class="banner"><span>${T('هذي بيانات تجريبية للتجربة فقط.','This is sample data to explore.')}</span><button class="btn sm" data-act="startFresh">${T('ابدئي بياناتك','Start my own')}</button></div>`:'')+
-  coachCard()+installHint()+reportCard()+prayerStrip()+prayerAsk()+`<div id="adhkarBox">${adhkarCard()}</div>`+
+  coachCard()+(D.seen.archNew&&ARCH[D.seen.archNew]?`<div class="card night row"><div style="font-size:30px">${ARCH[D.seen.archNew].e}</div><div class="grow"><b style="color:#fff">🧬 ${T('شخصيتك تطورت!','Your type evolved!')}</b><div class="mute xs">${T('صرتي','You are now')} ${P(ARCH[D.seen.archNew].n)} — ${T('ثريّا لاحظت من تصرفاتك','Thurayya noticed from what you do')}</div></div><button class="btn gold sm" data-act="profile">${T('شوفي','See')}</button></div>`:'')+installHint()+reportCard()+prayerStrip()+prayerAsk()+`<div id="adhkarBox">${adhkarCard()}</div>`+
   `<div class="card night" id="yearCard" data-act="go" data-v="goals" style="cursor:pointer"><div class="row sp"><div><div class="mute xs">${D.profile.theme?esc(D.profile.theme)+' · ':''}${Y}${ar?' · '+ar.e+' '+P(ar.n):''}</div><h2 style="color:#fff">${T('ثريّاكِ لهذه السنة','Your Thurayya this year')}</h2></div><div class="end"><div class="big num">${Math.round(yp*100)}%</div><div class="mute xs">${T('من أهدافك','of your goals')}</div></div></div>
    ${myConst()}<div class="bar" style="margin-top:6px"><i style="width:${yp*100}%"></i></div><div class="mute xs" style="margin-top:6px">${timeLine}</div></div>`+
   cdRow()+`<div id="planBox">${planCard()}</div>`+
@@ -859,6 +934,7 @@ function vWins(){
    <div class="bar"><i style="width:${lv.pct*100}%"></i></div><div class="mute xs" style="margin-top:6px"><span class="num">${lv.x}</span> XP · ${T(`باقي <span class="num">${lv.need}</span> للمستوى التالي`,`<span class="num">${lv.need}</span> to the next level`)}</div>
    <div class="mute xs" style="margin-top:8px">${TITLES.map(P).join(' '+ARW()+' ')}</div></div>
   <div class="stats"><div class="stat"><b class="num">${D.tasks.filter(t=>t.done).length}</b><span>${T('مهمة منجزة','tasks done')}</span></div><div class="stat"><b class="num">${Math.round(studyMins()/60)}</b><span>${T('ساعة مذاكرة','study hours')}</span></div><div class="stat"><b class="num">${D.goals.reduce((a,g)=>a+(g.milestones||[]).filter(m=>m.done).length,0)+D.goals.filter(g=>g.done).length}</b><span>${T('خطوة وهدف','steps & goals')}</span></div></div>
+  <button class="card night row" id="profileBox" style="width:100%;text-align:start;cursor:pointer" data-act="profile"><div style="font-size:30px">🧬</div><div class="grow"><b style="color:#fff">${T('شخصيتك','Your profile')}</b><div class="mute xs">${T('إيقاعك، سماتك، نوع التزامك — وكيف ثريّا تكيّفت معك','Your rhythm, traits, commitment type — and how Thurayya adapted')}</div></div><span style="color:#E6C98F">${ARW()}</span></button>
   <div id="reportsBox"><div class="sec"><h2>📊 ${T('تقاريري','My reports')}</h2></div>
   <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[['week','🗓️',T('تقرير الأسبوع','Weekly report'),T('أداءك هالأسبوع + خطة','This week + a plan')],['month','🌙',T('تقرير الشهر','Monthly report'),T('الصورة الكاملة','The full picture')]].map(([k,e,a,b])=>`<button class="stat" style="text-align:start" data-act="report" data-k="${k}"><span style="font-size:22px">${e}</span><b style="font-size:15px;font-family:inherit;margin-top:4px">${a}</b><span>${b}</span></button>`).join('')}</div></div>
   ${yearStars()}
@@ -891,6 +967,7 @@ function taskSheet(id){const t=D.tasks.find(x=>x.id===id);if(!t)return;t.subs=t.
   <div class="row" style="margin-top:16px;gap:8px"><button class="btn grow" data-act="taskSave" data-id="${t.id}">${T('حفظ','Save')}</button><button class="btn ghost" style="color:var(--rose)" data-act="delTaskSheet" data-id="${t.id}">${T('حذف','Delete')}</button></div>`)}
 function planSheet(){const t=today(),cand=D.tasks.filter(x=>!x.done&&(!x.due||x.due<=addDays(t,1)||x.prio)).sort((a,b)=>(S.pick.includes(b.id)-S.pick.includes(a.id))||(b.prio-a.prio)||((a.due||'z')>(b.due||'z')?1:-1));
   openSheet(`<h2>☀️ ${T('خططي يومك','Plan your day')}</h2><p class="mute sm">${T('اختاري 3 أشياء بس. لو سويتيها، يومك ناجح — وكل شي زيادة بونص.','Pick just 3. Do them and your day is a win — anything more is a bonus.')}</p>
+  ${D.learned&&D.learned.capacity?`<p class="xs" style="color:var(--lav)">⚡ ${T(`ثريّا لاحظت إن طاقتك اليومية حوالي ${D.learned.capacity} مهام — خلي الـ3 الأهم أول، والباقي بونص.`,`Thurayya noticed your daily capacity is about ${D.learned.capacity} tasks — top 3 first, the rest is a bonus.`)}</p>`:''}
   <div class="row sp"><b class="sm">${T('اختياراتك','Your picks')}</b><span class="num pct">${S.pick.length}/3</span></div>
   ${cand.map(x=>{const on=S.pick.includes(x.id);return`<button class="goal" style="padding:11px 13px;margin:6px 0;${on?'border-color:var(--gold);background:#FFF7E6':''}" data-act="pickTop" data-id="${x.id}">${on?'⭐ ':'☆ '}${esc(x.t)} <span class="mute xs">${x.due?fmtDate(x.due):''}</span></button>`}).join('')||`<div class="empty">${T('ما فيه مهام — أضيفي تحت','No tasks yet — add below')}</div>`}
   <div class="qa" style="margin-top:8px"><input id="planIn" placeholder="${T('أو أضيفي مهمة جديدة… (Enter)','Or add a new task… (Enter)')}"><button class="plus" data-act="planAdd">+</button></div>
@@ -1060,7 +1137,9 @@ const A={
   else toast(d.s==='on'?T('تقبّل الله 🤍','May Allah accept it 🤍'):T('الحمد لله إنك صليتي 🤍 الجاية بوقتها','Alhamdulillah you prayed 🤍 next one on time'));
   save();closeSheet();render();lvUp(L)},
  excusedOff:()=>{D.excused=false;save();render();toast(T('رجعت أسئلة الصلاة 🤍','Prayer check-ins are back 🤍'))},
- report:d=>reportSheet(d.k),recDo:d=>recDo(+d.i),
+ report:d=>reportSheet(d.k),
+ profile:()=>{delete D.seen.archNew;save();render();profileSheet()},
+ toggleAdapt:()=>{D.prefs.autoAdapt=D.prefs.autoAdapt===false;save();profileSheet()},recDo:d=>recDo(+d.i),
  tourStart:()=>tourStart(),tourNext:()=>{S.tour++;tourShow(1)},tourPrev:()=>{S.tour--;tourShow(-1)},tourEnd:()=>tourEnd(),
  remSheet:()=>remSheet(),remTog:d=>{S.rem[d.k]=S.rem[d.k]?0:1;remSheet()},remMake:()=>remMake(),
  setGender:d=>{D.prefs.gender=d.k;GENDER=d.k;save();render();A.settings()},
@@ -1202,7 +1281,7 @@ function applyObContent(){const a=OB.a,rest=({gentle:2,balanced:1,firm:0})[a.ton
   a.goals.forEach(k=>{const[id,i]=k.split(':'),g=goalFromTpl(id,GOAL_TPL[id][+i]);if(!haveG.has(g.title))D.goals.push(g)});
   const cols=['#8E7CC3','#C9A25E','#D98C7A','#5E8C7A','#5B7FA6','#B5667E','#E0A458'];a.subjects.forEach((n,i)=>{if(!haveS.has(n))D.subjects.push({id:uid(),name:n,color:cols[(D.subjects.length)%7],target:3})})}
 function obFinish(withSample){const a=OB.a;
-  Object.assign(D.prefs,{lang:LANG,onboarded:true,gender:a.gender||'f',city:a.city||'riyadh',season:a.season,chrono:a.chrono,style:a.style,tone:a.tone,wishes:a.wishes,archetype:archKey(),modules:Object.fromEntries(MODULES.map(m=>[m.id,a.modules.includes(m.id)]))});
+  Object.assign(D.prefs,{lang:LANG,onboarded:true,gender:a.gender||'f',city:a.city||'riyadh',season:a.season,chrono:a.chrono,style:a.style,tone:a.tone,wishes:a.wishes,archetype:archKey(),archetype0:archKey(),modules:Object.fromEntries(MODULES.map(m=>[m.id,a.modules.includes(m.id)]))});
   D.profile.name=a.name.trim();if(a.theme)D.profile.theme=a.theme;
   AREAS.forEach(x=>{if(!D.areas.some(q=>q.id===x.id))D.areas.push({id:x.id,on:false,color:x.color,custom:null})});D.areas.forEach(x=>x.on=a.areas.includes(x.id)||(x.id.startsWith('c_')&&x.on));
   D.settings.focus=a.style==='deep'?50:25;D.settings.brk=a.style==='deep'?10:5;
@@ -1245,7 +1324,7 @@ document.addEventListener('visibilitychange',()=>{const X=getT();if(!X||X.phase!
   else{if(X.leftAt){const sec=Math.round((Date.now()-X.leftAt)/1000);delete X.leftAt;setT(X);if(sec>3)toast(T(`رجعتي 🌙 كنتي برّا ${sec<60?sec+' ثانية':Math.round(sec/60)+' دقيقة'}`,`Welcome back 🌙 you were away ${sec<60?sec+'s':Math.round(sec/60)+' min'}`))}keepAwake(true);upd()}});
 
 /* ---------- boot ---------- */
-load();
+load();adaptDaily();
 $('#splNm').textContent=T('ثريّا','Thurayya');$('#splTg').textContent=T('إذا غامرتِ في شرفٍ مرومٍ… فلا تقنعي بما دون النجوم','When you chase something great… settle for nothing less than the stars');
 render();
 (function(){const s=$('#splashSvg');s.innerHTML=STARS.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${[5,4,7,4.5,5.5,5,4][i]}" fill="#FFF4D6" style="animation-delay:${i*.11}s;filter:drop-shadow(0 0 6px #F7D98C)"/>`).join('');
